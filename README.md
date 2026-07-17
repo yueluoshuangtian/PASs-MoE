@@ -51,8 +51,12 @@ $EDITOR configs/paths.env      # 只需填 LLAVA_BASE / VISION_TOWER；数据/�
 # PASs-MoE（moelora）；也可换 none/ewc/mas/lwf/der/l2p
 bash scripts/train_passmoe.sh moelora 2 16 1e-4          # <method> <expert_num> <gate_rank> <orth_lambda>
 # 冒烟验证链路（0.5%数据/3步）：train_passmoe.sh 里加 --max_steps 3 --train_ratio 0.02
+
+# 一次性跑多个方法的完整顺序 CL（order1 正序 / order2 逆序）：
+bash scripts/run_all_methods.sh order1 "moelora none ewc mas lwf der l2p"
 ```
-顺序 CL 任务序 = `configs/paths.env` 的 `TASK_ORDER`（默认 numglue→art→math→fomc→medical→OCR→science，可传第 5 个参数覆盖）。
+单次训练为**单启动、进程内顺序过全部任务**（训练→逐任务评测一气呵成，无需在任务/方法间 kill，
+不会有 deepspeed 重启卡顿）。任务序 = `configs/paths.env` 的 `TASK_ORDER`（可传第 5 个参数或用 order1/order2 覆盖）。
 
 ## 5. 评测
 训练脚本在每个任务训练完后自动做逐任务推理 + 评测（LLaVA `eval_tool`，按 `answer:` 抽取，
