@@ -1,0 +1,39 @@
+Time Breakdown by Task (rank0 only)
+Inference per task = immediate + final
+==============================================================================
+
+[E = 1]
+------------------------------------------------------------------------------
+task               train_sec  inferA_sec  inferB_sec   infer_sum infer_sum_min
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+TOTAL                 0.00      0.00      0.00      0.00          0.00
+
+[E = 2]
+------------------------------------------------------------------------------
+task               train_sec  inferA_sec  inferB_sec   infer_sum infer_sum_min
+
+TOTAL              7839.73   1731.61   6896.71   8628.31        143.81
+
+[E = 4]
+------------------------------------------------------------------------------
+task               train_sec  inferA_sec  inferB_sec   infer_sum infer_sum_min
+
+TOTAL              7828.58   1755.22   6113.65   7868.87        131.15
+
+[E = 6]
+------------------------------------------------------------------------------
+task               train_sec  inferA_sec  inferB_sec   infer_sum infer_sum_min
+
+TOTAL              7839.17   1690.19   5963.12   7653.31        127.56
+
+[E = 8]
+------------------------------------------------------------------------------
+task               train_sec  inferA_sec  inferB_sec   infer_sum infer_sum_min
+
+TOTAL              7836.21   1783.91   6070.74   7854.65        130.91
+
+==============================================================================
+Notes:
+1) overall_total in the summary uses (Train + A + B - overlap_last_task).
+2) This txt uses per-task inference = A + B (no overlap correction), as requested.

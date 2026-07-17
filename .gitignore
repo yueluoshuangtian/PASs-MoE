@@ -1,0 +1,32 @@
+# data: 图片从 HF 下载，不入库（无 CoT QA 的 json 会保留）
+data/images/
+data/img.zip
+*.zip
+
+# 训练/推理产物
+output/
+**/checkpoints/
+checkpoints/
+predictions/
+*-sft/
+*.safetensors
+*.bin
+
+# 日志/调试/实验跟踪
+*.log
+nohup.out
+*.out
+debug_log*.txt
+wandb/
+*.bak*
+
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+
+# 编辑器/杂项
+.idea/
+.vscode/
+*.png
